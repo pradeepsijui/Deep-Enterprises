@@ -1,26 +1,617 @@
-@import "tailwindcss";
-
+/* --- 0. Global Reset and Variables --- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --color-primary: #004C99; /* Deep Blue - Trust */
+    --color-accent: #33B5E5; /* Bright Cyan - Modern/Highlight */
+    --color-text: #333333;
+    --color-light-gray: #F7F7F7;
+    --color-white: #FFFFFF;
+    --font-primary: 'Poppins', sans-serif;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --border-radius: 8px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-white);
+    scroll-behavior: smooth;
+}
+
+/* Reusable Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.bg-light-gray {
+    background-color: var(--color-light-gray);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 50px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.left-align {
+    text-align: left;
+}
+
+.center-text {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* --- 1. Buttons (CTAs) --- */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    text-align: center;
+}
+
+.primary-btn {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    border-color: var(--color-accent);
+}
+
+.primary-btn:hover {
+    background-color: #0088b9; /* Darker accent */
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-light);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    margin-left: 15px;
+}
+
+.secondary-btn:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    transform: translateY(-2px);
+}
+
+.large-btn {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+}
+
+/* --- 2. Header & Navigation --- */
+header {
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-light);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.logo-tag {
+    color: var(--color-accent);
+}
+
+nav a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 25px;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: var(--color-accent);
+}
+
+/* --- 3. Hero Section (Home) --- */
+.hero-section {
+    background: linear-gradient(135deg, var(--color-white) 0%, var(--color-light-gray) 100%);
+    padding: 100px 0;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 55%;
+}
+
+.hero-text h1 {
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--color-primary);
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.highlight {
+    color: var(--color-accent);
+}
+
+.hero-ctas {
+    display: flex;
+    gap: 15px;
+}
+
+.hero-image-placeholder {
+    flex: 1;
+    max-width: 45%;
+    background-color: var(--color-accent);
+    height: 350px;
+    border-radius: var(--border-radius);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 80px;
+    color: var(--color-white);
+    box-shadow: var(--shadow-light);
+}
+
+/* --- 4. Trust Bar --- */
+.trust-bar {
+    background-color: var(--color-primary);
+    padding: 20px 0;
+}
+
+.trust-grid {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    color: var(--color-white);
+    font-weight: 600;
+}
+
+.trust-grid div i {
+    font-size: 1.5rem;
+    color: var(--color-accent);
+    margin-right: 10px;
+}
+
+/* --- 5. Services Section --- */
+.service-category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background-color: var(--color-white);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    border-top: 5px solid var(--color-primary);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.category-icon {
+    font-size: 2.5rem;
+    color: var(--color-accent);
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.service-list {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.service-list li {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.service-list li i {
+    color: var(--color-primary);
+    margin-right: 10px;
+}
+
+/* --- 6. About Us Section --- */
+.about-content-grid {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.about-text {
+    flex: 2;
+}
+
+.about-text .intro-paragraph {
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+.about-text .quote {
+    font-style: italic;
+    margin-top: 20px;
+    padding-left: 20px;
+    border-left: 3px solid var(--color-accent);
+    color: #555;
+}
+
+.about-image-placeholder {
+    flex: 1;
+    background-color: var(--color-primary);
+    height: 400px;
+    border-radius: var(--border-radius);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 100px;
+    color: var(--color-white);
+}
+
+/* --- 7. Why Choose Us Section --- */
+.choose-us-section {
+    text-align: center;
+}
+
+.reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.reason-card {
+    background-color: var(--color-white);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+}
+
+.reason-card i {
+    font-size: 2.2rem;
+    color: var(--color-accent);
+    margin-bottom: 15px;
+}
+
+.reason-card h4 {
+    color: var(--color-primary);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+/* --- 8. Contact Section (Form & Details) --- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.contact-form-container {
+    padding: 30px;
+    background-color: var(--color-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+}
+
+.contact-details {
+    padding: 30px;
+    border-radius: var(--border-radius);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.contact-details .section-title {
+    color: var(--color-white);
+    text-align: left;
+    font-size: 2rem;
+}
+
+.detail-item {
+    margin-bottom: 25px;
+}
+
+.detail-item i {
+    font-size: 1.5rem;
+    color: var(--color-accent);
+    margin-right: 15px;
+}
+
+.detail-item h4 {
+    display: inline;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.detail-item p {
+    margin-top: 5px;
+    padding-left: 40px;
+    font-size: 0.95rem;
+}
+
+.map-placeholder {
+    margin-top: 20px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    height: 250px;
+}
+
+.map-placeholder iframe {
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Contact Form Styling --- */
+.modern-form .form-group {
+    margin-bottom: 20px;
+}
+
+.modern-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--color-primary);
+    font-size: 0.95rem;
+}
+
+.modern-form input[type="text"],
+.modern-form input[type="tel"],
+.modern-form input[type="email"],
+.modern-form select,
+.modern-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    font-family: var(--font-primary);
+}
+
+.modern-form input:focus,
+.modern-form select:focus,
+.modern-form textarea:focus {
+    border-color: var(--color-accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(51, 181, 229, 0.2);
+}
+
+.modern-form textarea {
+    resize: vertical;
+}
+
+
+/* --- 9. Footer --- */
+footer {
+    background-color: var(--color-text);
+    color: var(--color-white);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    padding: 40px 20px;
+    border-bottom: 1px solid #555;
+}
+
+.footer-info {
+    max-width: 300px;
+}
+
+.footer-info .logo {
+    color: var(--color-white);
+    margin-bottom: 10px;
+}
+
+.footer-links h4 {
+    font-size: 1.2rem;
+    color: var(--color-accent);
+    margin-bottom: 15px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--color-white);
+}
+
+.footer-bottom {
+    background-color: #222;
+    padding: 15px 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+
+/* --- 10. Responsive Design (Media Queries) --- */
+
+/* Tablet & Smaller Desktops */
+@media (max-width: 992px) {
+    .hero-content, .about-content-grid {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-text, .hero-image-placeholder, .about-text, .about-image-placeholder {
+        max-width: 100%;
+        text-align: left;
+    }
+    .hero-text h1 {
+        font-size: 2.5rem;
+        text-align: center;
+    }
+    .hero-text p {
+        text-align: center;
+    }
+    .hero-ctas {
+        justify-content: center;
+    }
+    .hero-image-placeholder, .about-image-placeholder {
+        height: 300px;
+    }
+    .nav-content {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    nav {
+        margin-top: 15px;
+        order: 3; 
+    }
+    .cta-button {
+        margin-top: 10px;
+    }
+    .trust-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-form-container .section-title, .contact-details .section-title {
+        text-align: center;
+    }
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+    .footer-links h4 {
+        margin-top: 15px;
+    }
+    .footer-info {
+        max-width: 100%;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 600px) {
+    .section-padding {
+        padding: 60px 0;
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+    .hero-ctas {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .secondary-btn {
+        margin-left: 0;
+    }
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    nav a {
+        margin: 5px 10px;
+    }
+    .trust-grid {
+        grid-template-columns: 1fr;
+    }
+    .reason-card, .service-card {
+        padding: 20px;
+    }
+    .contact-form-container, .contact-details {
+        padding: 20px 15px;
+    }
+    .map-placeholder {
+        height: 200px;
+    }
+    .detail-item p {
+        padding-left: 0;
+    }
+    .detail-item h4 {
+        display: block;
+    }
+    .detail-item i {
+        display: block;
+        margin-bottom: 5px;
+    }
+/* ... a lot of CSS ... */
+
+/* Mobile Devices */
+@media (max-width: 600px) {
+    /* ... */
+    .detail-item i {
+        display: block;
+        margin-bottom: 5px;
+    }
+}
 }
